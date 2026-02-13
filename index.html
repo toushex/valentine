@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Val 💞 Elli</title>
+
+<style>
+body{
+font-family:Arial;
+text-align:center;
+background:#ffe6f0;
+overflow:hidden;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:20px;
+max-width:600px;
+margin:auto;
+position:relative;
+z-index:2;
+}
+
+img{max-width:100%;border-radius:15px;}
+
+button{
+padding:12px 20px;
+margin:10px;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+position:relative;
+}
+
+.yes{background:#ff4da6;color:white;}
+.no{background:#ccc;position:absolute;}
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(100vh);}
+}
+
+.letter{
+text-align:left;
+max-height:300px;
+overflow-y:auto;
+margin-top:10px;
+font-size:14px;
+line-height:1.4em;
+}
+</style>
+</head>
+
+<body>
+
+<div id="player"></div>
+
+<div class="container">
+
+<img id="gif" src="https://media1.tenor.com/m/JOGaapvwICUAAAAC/sylveon-umbreon.gif">
+
+<h2 id="text">
+hey bottomcita… 🥺<br>
+val wants to ask you something very important…
+</h2>
+
+<div id="letterBox"></div>
+
+<button class="yes" onclick="yes()">yes 😌</button>
+<button class="no" id="noBtn" onmouseover="moveNo()">no 😶</button>
+
+</div>
+
+<script>
+
+var tag=document.createElement('script');
+tag.src="https://www.youtube.com/iframe_api";
+document.body.appendChild(tag);
+
+var player;
+function onYouTubeIframeAPIReady(){
+player=new YT.Player('player',{
+height:'0',
+width:'0',
+videoId:'Z3LLN0s0xMg',
+playerVars:{'autoplay':0,'controls':0,'loop':1,'playlist':'Z3LLN0s0xMg'}
+});
+}
+
+function playMusic(){
+if(player){player.playVideo();}
+}
+
+function moveNo(){
+let btn=document.getElementById("noBtn");
+btn.style.left=Math.random()*300+"px";
+btn.style.top=Math.random()*200+"px";
+}
+
+function yes(){
+
+playMusic();
+
+document.getElementById("gif").src="https://wifflegif.com/gifs/126825-pikachu-pokemon.gif";
+
+document.getElementById("text").innerHTML=
+"ELLI SAID YES 😭💘<br>val is officially the happiest human alive!!!";
+
+for(let i=0;i<50;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💗";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+}
+
+setTimeout(()=>{
+
+document.getElementById("text").innerHTML="💌 a message from val…";
+
+document.getElementById("letterBox").innerHTML=`
+<div class="letter">
+<b>My precious pookie,</b><br><br>
+
+Sometimes I find myself thinking about how incredible it is that you exist and how lucky I'm to have you, even with all the miles between us. You have no idea how much I love you and how much I miss you in the simplest moments of the day; when something makes me laugh and I wish I could tell you instantly, when I hear a song I know you would like or when I simply wish I could hug you without having to look at a screen.<br><br>
+
+I wish I could spend more time with you idk see you up close, listen to you without interruptions, walk together without any rush. Because every moment with you even from a distance, feels special and always leaves me wanting more.<br><br>
+
+You are, without a doubt the coolest and most interesting person I have ever met. I love it when you tell me about your hobbies, or when you show me your cards or new toys, when you get excited explaining the things you are passionate about because that is where I see how incredibly intelligent you are. And yes even if you don’t always believe it, to me you are the best writer. I’m fascinated by the way you think, the way you feel and how you turn your ideas into words that stay with me long after I read them (even the smut yeah).<br><br>
+
+I want you to know that even if many things are against us right now (I hate fucking distanceeee and not being rich) I still dream about the day I can be with you look into your eyes and remind you of all this, again and again tell you how valuable you are, how amazing you are and how much you mean to me without distance having the final word.<br><br>
+
+Thank you for existing, for choosing me, for making even the distance feel a little smaller when we talk. I love you more than words can hold and I miss you more than I like to admit.<br><br>
+
+With all my love,<br>
+Your Val
+</div>
+`;
+
+},6000);
+
+setTimeout(()=>{
+
+document.getElementById("gif").src="https://media1.tenor.com/m/JOGaapvwICUAAAAC/sylveon-umbreon.gif";
+
+document.getElementById("text").innerHTML=
+"Val 💞 Elli<br>now officially valentines forever 😌💘";
+
+},16000);
+
+}
+
+</script>
+
+</body>
+</html>
